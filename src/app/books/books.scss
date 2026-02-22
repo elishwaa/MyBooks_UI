@@ -1,0 +1,367 @@
+.library-container {
+  min-height: 100vh;
+  padding: 2rem;
+  background: 
+    linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(240, 244, 248, 0.8)),
+    url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; 
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.lists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.list-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.books-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+}
+
+.books-table th {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 2px solid #eaeaea;
+    font-weight: 600;
+}
+
+.books-table td {
+    padding: 8px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.inline-edit {
+    width: 100%;
+    padding: 4px 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.inline-edit:focus {
+    background-color: #ffffff;
+    border-color: #007bff;
+    outline: none;
+}
+
+
+
+.btn-primary {
+    background-color: #11457c;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0d5aac;
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.btn-outline {
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    border: 1px dashed #11457c;
+    color: #024892;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+    background-color: rgb(1, 75, 155);
+    color: #ffffff;
+}
+
+
+.btn-danger-sm {
+    background-color: #9c0303;
+    color: #ffffff;
+    border: none;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-save {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.btn-save:hover {
+    background-color: #218838;
+}
+
+.library-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+}
+
+.sub-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.sub-nav button {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #666;
+}
+
+.sub-nav button.active {
+    color: #003670;
+    border-bottom: 3px solid #003670;
+}
+
+
+
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.modern-table th {
+    background: #f8f9fa;
+    padding: 15px;
+    text-align: left;
+}
+
+.modern-table td {
+    padding: 15px;
+    border-top: 1px solid #eee;
+}
+
+.list-wrapper {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    padding: 1rem;
+}
+
+.list-wrapper summary {
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.list-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.list-header h3 {
+    margin: 0;
+    color: #333;
+}
+
+.books-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.books-table th {
+    font-size: 0.85rem;
+    color: #888;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px;
+}
+
+.books-table td {
+    padding: 10px;
+    border-bottom: 1px solid #f9f9f9;
+}
+
+.empty-text {
+    text-align: center;
+    color: #aaa;
+    padding: 2rem !important;
+    font-style: italic;
+}
+
+/* Button Styling */
+.btn-save {
+    background: #054e16;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.btn-outline-sm {
+    background: transparent;
+    border: 1px solid #007bff;
+    color: #024185;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+/* Container for the form */
+.form-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    border: 1px solid #f0f0f0;
+}
+
+.form-group {
+    position: relative;
+    flex-grow: 1;
+}
+
+.modern-input {
+    width: 100%;
+    padding: 8px 1px;
+    font-size: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #fcfcfc;
+}
+
+.modern-input:focus {
+    border-color: #00438b;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+}
+
+.floating-label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    background-color: transparent;
+    padding: 0 4px;
+}
+
+.modern-input:focus+.floating-label,
+.modern-input:not(:placeholder-shown)+.floating-label {
+    top: 0;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #004085;
+    background-color: #fff;
+}
+
+.btn-success {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #054e16 0%, #054e16 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.animate-in {
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

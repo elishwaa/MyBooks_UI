@@ -1,0 +1,112 @@
+<div class="library-container">
+    <nav class="sub-nav">
+        <button [class.active]="viewMode() === 'all'" (click)="viewMode.set('all')">
+            All Available Books
+        </button>
+        <button [class.active]="viewMode() === 'by-list'" (click)="viewMode.set('by-list')">
+            My Collections
+        </button>
+    </nav>
+
+    <main class="content-area">
+
+        @if (viewMode() === 'all') {
+        <section class="all-books-view">
+            <h2>Global Library ({{ allBooks().length }} books)</h2>
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (book of allBooks(); track book.id) {
+                    <tr>
+                        <td>{{ book.title }}</td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.year }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </section>
+        }
+
+        @if (viewMode() === 'by-list') {
+        <section class="collections-view">
+
+            <div class="list-controls">
+                <button class="btn-primary" (click)="showListForm.set(true)">+ Create New List</button>
+            </div><br>
+
+            @if (showListForm()) {
+            <div class="form-card animate-in">
+                <div class="form-group">
+                    <input type="text" [(ngModel)]="newListName" id="listName" placeholder=" " class="modern-input"
+                        required>
+                    <label for="listName" class="floating-label">Create New List</label>
+                </div>
+                <button class="btn-success" (click)="addNewList()">
+                    <span>Add List</span>
+                </button>
+            </div>
+            }
+
+            <div class="lists-container">
+                @for (list of lists(); track list.id) {
+                <div class="list-card">
+                    <div class="list-header">
+                        <h3> {{ list.name }}</h3>
+                        <div class="actions">
+                            <button class="btn-outline-sm" (click)="addNewBookRow(list.id)">+ Add Book</button>
+                            <button class="btn-danger-sm" (click)="removeList(list.id)">Delete List</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="books-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Year</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (book of (list.books || []); track book.id) {
+                                <tr>
+                                    <td><input [(ngModel)]="book.title" class="inline-edit"
+                                            placeholder="Enter title..."></td>
+                                    <td><input [(ngModel)]="book.author" class="inline-edit"
+                                            placeholder="Enter author..."></td>
+                                    <td><input type="number" [(ngModel)]="book.year" class="inline-edit"></td>
+                                    <td>
+                                        @if (book.id === 0) {
+                                        <button class="btn-save" (click)="saveNewBook(book)"> Save</button>
+                                        } @else {
+                                        <button class="btn-icon-delete"
+                                            (click)="handleDeleteBook(list.id, book.id)">✕</button>
+                                        }
+                                    </td>
+                                </tr>
+                                } @empty {
+                                <tr>
+                                    <td colspan="4" class="empty-text">No books in this list yet. Click "+ Add Book" to
+                                        start.</td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                } @empty {
+                <p class="empty-state">You haven't created any collections yet.</p>
+                }
+            </div>
+        </section>
+        }
+    </main>
+</div>
